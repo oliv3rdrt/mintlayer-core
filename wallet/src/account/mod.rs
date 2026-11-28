@@ -604,8 +604,8 @@ impl<K: AccountKeyChains> Account<K> {
                     .filter(|group| {
                         group.as_ref().map_or(true, |group| {
                             // Same predicate as the guard in `select_coins`; kept here
-                            // only so the `max_possible_num_inputs` estimate stays
-                            // conservative.
+                            // only so that `max_possible_num_inputs` doesn't count inputs
+                            // that `select_coins` would leave out.
                             // Note: preselected inputs dropped by this rule are omitted
                             // from the transaction silently (pre-existing behavior).
                             currency != *pay_fee_with_currency || group.value > group.fee
